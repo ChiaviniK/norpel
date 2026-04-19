@@ -27,19 +27,52 @@ window.addEventListener('scroll', revealOnScroll);
 // Initial check
 revealOnScroll();
 
+// Custom Cursor Logic
+const dot = document.getElementById('cursor-dot');
+const outline = document.getElementById('cursor-outline');
+
+window.addEventListener('mousemove', (e) => {
+    const posX = e.clientX;
+    const posY = e.clientY;
+
+    dot.style.left = `${posX}px`;
+    dot.style.top = `${posY}px`;
+
+    // Outline with slight delay for "liquid" feel
+    outline.animate({
+        left: `${posX}px`,
+        top: `${posY}px`
+    }, { duration: 500, fill: "forwards" });
+});
+
+// Cursor hover effects
+const interactables = document.querySelectorAll('a, button, .btn, .product-item, .view-more, .hamburger');
+interactables.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+        outline.style.transform = 'translate(-50%, -50%) scale(1.5)';
+        outline.style.background = 'rgba(45, 90, 39, 0.1)';
+        dot.style.transform = 'translate(-50%, -50%) scale(0.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+        outline.style.transform = 'translate(-50%, -50%) scale(1)';
+        outline.style.background = 'transparent';
+        dot.style.transform = 'translate(-50%, -50%) scale(1)';
+    });
+});
+
 // Modal Logic
 const modal = document.getElementById('productModal');
 const modalImg = document.getElementById('modalImg');
 const modalClose = document.getElementById('modalClose');
-const productCards = document.querySelectorAll('.product-card');
+const productItems = document.querySelectorAll('.product-item'); // Updated from .product-card
 
-productCards.forEach(card => {
-    card.addEventListener('click', () => {
-        const imgSrc = card.getAttribute('data-image');
+productItems.forEach(item => {
+    item.addEventListener('click', () => {
+        const imgSrc = item.getAttribute('data-image');
         if (imgSrc) {
             modalImg.src = imgSrc;
             modal.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Prevent scroll
+            document.body.style.overflow = 'hidden'; 
         }
     });
 });
